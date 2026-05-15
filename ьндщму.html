@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>Birthday Card</title>
+
+<style>
+
+body{
+    margin:0;
+    background:#f7f2ea;
+    overflow-x:hidden;
+    font-family: Georgia, serif;
+    color:#b88484;
+    text-align:center;
+    position:relative;
+}
+
+/* бумажная текстура */
+body::before{
+    content:"";
+    position:fixed;
+    inset:0;
+    background: url('images/pp.jpg');
+    background-size: cover;
+    opacity:0.35;
+    z-index:-1;
+}
+
+.container{
+    position:relative;
+    width:100%;
+    min-height:100vh;
+    padding-top:40px;
+}
+
+/* заголовок */
+
+.title{
+    font-size:68px;
+    line-height:1.1;
+    margin-bottom:40px;
+}
+
+/* сцена */
+
+.scene{
+    position:relative;
+    width:700px;
+    height:700px;
+    margin:auto;
+}
+
+/* торт */
+
+.cake{
+    width:420px;
+    position:absolute;
+    left:50%;
+    top:90px;
+    transform:translateX(-50%);
+}
+
+/* свечка */
+
+.candle{
+    width: 95px;
+    position:absolute;
+    left:50%;
+    top:95px;
+    transform:translateX(-50%);
+    z-index:5;
+}
+
+/* огонёк */
+
+.flame{
+    width:70px;
+    position:absolute;
+    left:50%;
+    top:55px;
+    transform:translateX(-50%);
+    cursor:pointer;
+    z-index:6;
+    animation:flicker 1s infinite alternate;
+}
+
+@keyframes flicker{
+    from{
+        transform:translateX(-50%) scale(1);
+    }
+
+    to{
+        transform:translateX(-50%) scale(1.08);
+    }
+}
+
+/* пожелание */
+
+.wish{
+    display:none;
+    position:absolute;
+    width:320px;
+    padding:25px;
+    background:#fffaf5;
+    border-radius:30px;
+    left:50%;
+    top:20px;
+    transform:translateX(-50%);
+    font-size:24px;
+    box-shadow:0 10px 30px rgba(0,0,0,0.08);
+    z-index:20;
+}
+
+/* котики */
+
+.cat{
+    position:absolute;
+    width:130px;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.cat:hover{
+    transform:scale(1.05) rotate(3deg);
+}
+
+/* расположение как на рисунке */
+
+.cat1{
+    top:40px;
+    left:20px;
+    transform:rotate(-10deg);
+}
+.cat1{
+    width:145px;
+}
+
+.cat2{
+    top:45px;
+    right:48px;
+    transform:rotate(8deg);
+}
+
+.cat4{
+    top:290px;
+    left:0px;
+    transform:rotate(-8deg);
+}
+.cat4{
+    width:150px;
+}
+
+.cat3{
+    top:295px;
+    right:-20px;
+    transform:rotate(10deg);
+}
+.cat3{
+    width:160px;
+}
+
+.cat5{
+    bottom:60px;
+    left:150px;
+    transform:rotate(-10deg);
+}
+
+.cat6{
+    bottom:45px;
+    right:140px;
+    transform:rotate(12deg);
+}
+.cat6{
+    width:150px;
+}
+.overlay{
+    position:fixed;
+    inset:0;
+
+    background:rgba(0,0,0,0.25);
+
+    backdrop-filter:blur(6px);
+
+    display:none;
+
+    justify-content:center;
+    align-items:center;
+
+    z-index:999;
+}
+
+.card{
+    width:650px;
+
+    background:#fffaf6;
+
+    border-radius:40px;
+
+    padding:40px;
+
+    position:relative;
+
+    box-shadow:0 20px 60px rgba(0,0,0,0.15);
+
+    animation:popup 0.3s ease;
+
+    text-align:center;
+    max-height:90vh;
+overflow:auto;
+}
+
+#cardImage{
+    max-width:180px;
+
+    border-radius:25px;
+
+    margin-bottom:25px;
+}
+
+.cardText{
+    font-size:28px;
+
+    line-height:1.7;
+
+    color:#b88484;
+}
+
+@keyframes popup{
+
+    from{
+        opacity:0;
+        transform:scale(0.9);
+    }
+
+    to{
+        opacity:1;
+        transform:scale(1);
+    }
+}
+.sparkle{
+    position:fixed;
+
+    width:8px;
+    height:8px;
+
+    background:white;
+
+    border-radius:50%;
+
+    pointer-events:none;
+
+    opacity:0.8;
+
+    z-index:2000;
+
+    animation:fall linear forwards;
+}
+
+@keyframes fall{
+
+    from{
+        transform:translateY(-20px) scale(0.5);
+        opacity:0;
+    }
+
+    20%{
+        opacity:1;
+    }
+
+    to{
+        transform:translateY(110vh) scale(1.2);
+        opacity:0;
+    }
+}
+@media(max-width:768px){
+
+.title{
+    font-size:42px;
+    padding:0 20px;
+}
+
+.scene{
+    width:100%;
+    height:900px;
+}
+
+.cake{
+    width:300px;
+    top:170px;
+}
+
+.candle{
+    width:70px;
+    top:175px;
+}
+
+.flame{
+    width:50px;
+    top:145px;
+}
+
+.cat{
+    width:95px;
+}
+
+.cat1{
+    top:70px;
+    left:10px;
+}
+
+.cat2{
+    top:80px;
+    right:10px;
+}
+
+.cat3{
+    top:350px;
+    right:-5px;
+}
+
+.cat4{
+    top:360px;
+    left:-5px;
+}
+
+.cat5{
+    bottom:120px;
+    left:40px;
+}
+
+.cat6{
+    bottom:120px;
+    right:40px;
+}
+
+.card{
+    width:85%;
+    padding:25px;
+}
+
+.cardText{
+    font-size:22px;
+    line-height:1.5;
+}
+
+#cardImage{
+    max-width:160px;
+}
+
+.wish{
+    width:260px;
+    font-size:20px;
+}
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<div class="title">
+С днём рождения, зайка♡!
+</div>
+
+<div class="scene">
+
+<!-- пожелание -->
+
+<div class="wish" id="wish" onclick="closeWish()">
+    ♡ Загадывай, не стесняйся.
+    Пусть желания сбываются —
+    когда, если не сейчас? ♡
+</div>
+
+<!-- котики -->
+
+<img src="images/cat1.png" class="cat cat1" onclick="openCard('gamora')">
+<img src="images/cat2.png" class="cat cat2" onclick="openCard('howard')">
+<img src="images/cat3.png" class="cat cat3" onclick="openCard('rocket')">
+<img src="images/cat4.png" class="cat cat4" onclick="openCard('agent')">
+<img src="images/cat5.png" class="cat cat5" onclick="openCard('dotty')">
+<img src="images/cat6.png" class="cat cat6" onclick="openCard('book')">
+
+<!-- торт -->
+
+<img src="images/cake.png" class="cake">
+
+<!-- свечка -->
+
+<img src="images/candle.png" class="candle">
+
+<!-- огонёк -->
+
+<img 
+src="images/flame.png" 
+class="flame"
+onclick="blowCandle()"
+id="flame"
+>
+
+</div>
+
+</div>
+
+<div class="overlay" id="overlay" onclick="closeCard()">
+
+    <div class="card" id="card" onclick="event.stopPropagation()">
+
+        <img src="" id="cardImage">
+
+        <div class="cardText" id="cardText"></div>
+
+    </div>
+
+</div>
+
+<script>
+
+function blowCandle(){
+
+    document.getElementById("flame").style.display = "none";
+
+    document.getElementById("wish").style.display = "block";
+
+    createSparkles();
+}
+function closeWish(){
+
+document.getElementById("wish")
+.style.display = "none";
+}
+function createSparkles(){
+
+    for(let i = 0; i < 45; i++){
+
+        let sparkle =
+        document.createElement("div");
+
+        sparkle.className = "sparkle";
+
+        sparkle.style.left =
+        Math.random() * 100 + "vw";
+
+        sparkle.style.top = "-10px";
+
+        let colors = [
+            "#ffffff",
+            "#f8f4e8",
+            "#e8e8e8",
+            "#f3e5c8"
+        ];
+
+        sparkle.style.background =
+        colors[Math.floor(Math.random()*colors.length)];
+
+        sparkle.style.animationDuration =
+        (3 + Math.random()*4) + "s";
+
+        sparkle.style.width =
+        sparkle.style.height =
+        (4 + Math.random()*8) + "px";
+
+        document.body.appendChild(sparkle);
+
+        setTimeout(() => {
+
+            sparkle.remove();
+
+        },7000);
+    }
+}
+
+function openCard(character){
+
+const overlay =
+document.getElementById("overlay");
+
+const image =
+document.getElementById("cardImage");
+
+const text =
+document.getElementById("cardText");
+
+overlay.style.display = "flex";
+image.style.maxWidth = "180px";
+
+
+
+if(character === "howard"){
+
+    image.src = "images/howard.jpg";
+
+    text.innerHTML =
+    `Я бы подарила тебе весь Stark Industries.
+
+Искусственные сердца — семейный бизнес.<br>
+
+Но своё настоящее я хочу отдать только тебе.`;
+}
+
+
+
+if(character === "agent"){
+
+    image.src = "images/agent.png";
+
+    text.innerHTML =
+    `Я хочу пожелать тебе,
+чтобы рядом всегда были люди,
+с которыми можно чувствовать себя<br> в безопасности
+и быть настоящим.<br>
+
+Для меня таким человеком стал ты.<br>
+
+С днём рождения!`;
+}
+
+
+
+if(character === "dotty"){
+
+    image.src = "images/dotty.jpg";
+
+    text.innerHTML =
+    `Дисциплина всегда была моей сильной стороной.
+
+Но ты стал человеком,<br>
+по приказу которого<br>
+я готова нарушить любые правила.<br>
+
+— x`;
+}
+
+
+
+if(character === "gamora"){
+
+    image.src = "images/gamora.png";
+    image.style.maxWidth = "260px";
+
+    text.innerHTML =
+    `Я хочу,
+чтобы ни одна дорога
+не казалась тебе слишком тяжёлой,
+ни один враг —
+слишком сильным,
+а рядом всегда был человек,
+ради которого хочется возвращаться.`;
+}
+
+
+
+if(character === "rocket"){
+
+    image.src = "images/rocket.jpg";
+
+    text.innerHTML =
+    `Пусть рядом всегда будут те,
+с кем можно <br>
+и в неприятности влипнуть,
+и мир спасти,<br>
+и после всего этого
+остаться семьёй.`;
+}
+
+
+
+if(character === "book"){
+
+    image.src = "images/book.png";
+
+    text.innerHTML =
+    `Cooperation. <br>
+Affection. <br>
+Communication. <br>
+Compromise. <br>
+
+Может,
+я не всегда понимаю
+все твои слова сразу.
+
+Но мне нравится
+учиться понимать тебя,
+проводить время вместе
+и просто быть рядом.
+
+With love.`;
+}
+}
+
+
+
+function closeCard(){
+
+document.getElementById("overlay")
+.style.display = "none";
+}
+
+</script>
+
+</body>
+</html>
+
+
+
+
